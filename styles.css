@@ -1,0 +1,336 @@
+/* ============================================================
+   MNEMO — styles.css
+   Dark neural study theme
+   Accent: #00f0ff (cyan)  |  Background: #030508
+   Cards: #0a1628  |  Text: #e0e0e0
+   ============================================================ */
+
+/* ── RESET & BASE ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-size: 16px;
+}
+
+body {
+  background: #030508;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #030508; }
+::-webkit-scrollbar-thumb { background: #0d2847; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #0d3060; }
+
+/* ── SELECTION ── */
+::selection {
+  background: #00f0ff33;
+  color: #00f0ff;
+}
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3 { color: #e0e0e0; }
+.mono       { font-family: 'Courier New', 'Consolas', monospace; }
+
+/* ── CARD ── */
+.card {
+  background: #0a1628;
+  border: 1px solid #0d2847;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.25s ease;
+}
+.card:hover {
+  background: #0d1e38;
+  border-color: #00c4cc44;
+  box-shadow: 0 0 20px #00f0ff18;
+}
+
+/* ── BUTTONS ── */
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+button:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 2px;
+}
+
+/* ── FORM INPUTS ── */
+input, select, textarea {
+  background: #050d1a;
+  border: 1px solid #0d2847;
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #00f0ff66;
+  box-shadow: 0 0 0 3px #00f0ff11;
+}
+input::placeholder { color: #8899aa; }
+select option { background: #050d1a; color: #e0e0e0; }
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(0.4);
+  cursor: pointer;
+}
+
+/* ── DS LABEL CHIP ── */
+.ds-label {
+  display: inline-flex;
+  align-items: center;
+  background: #4a3fa0;
+  color: #c8b8ff;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  border: 1px solid #6c5ce7;
+  letter-spacing: 1px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ── RETENTION COLORS ── */
+.retention-strong   { color: #00ff88; }
+.retention-good     { color: #88ff00; }
+.retention-fading   { color: #ffff00; }
+.retention-weak     { color: #ff8800; }
+.retention-critical { color: #ff0044; }
+
+/* ── GLOWING TEXT ── */
+.glow-cyan   { color: #00f0ff; text-shadow: 0 0 10px #00f0ff88; }
+.glow-purple { color: #6c5ce7; text-shadow: 0 0 10px #6c5ce788; }
+.glow-green  { color: #00e676; text-shadow: 0 0 10px #00e67688; }
+
+/* ── TAB NAVIGATION ── */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 28px;
+}
+.tab-btn {
+  background: transparent;
+  border: 1px solid #0d2847;
+  color: #8899aa;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  font-weight: 400;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, #00f0ff22, #00f0ff11);
+  border-color: #00f0ff;
+  color: #00f0ff;
+  font-weight: 700;
+  box-shadow: 0 0 10px #00f0ff22;
+}
+.tab-btn:hover:not(.active) {
+  border-color: #0d3060;
+  color: #e0e0e0;
+}
+
+/* ── TOPIC CARD ── */
+.topic-card {
+  background: #0a1628;
+  border: 1px solid #0d2847;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.25s ease;
+}
+.topic-card:hover {
+  background: #0d1e38;
+  border-color: #00c4cc44;
+  box-shadow: 0 0 20px #00f0ff18;
+}
+
+/* ── RETENTION BAR ── */
+.retention-bar-track {
+  height: 3px;
+  background: #0d2847;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 14px;
+}
+.retention-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.7s ease;
+}
+
+/* ── STACK ITEM ── */
+.stack-item {
+  background: #0a1628;
+  border: 1px solid #0d2847;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.3s;
+}
+.stack-item.top {
+  background: #00f0ff15;
+  border-color: #00f0ff66;
+  box-shadow: 0 0 12px #00f0ff22;
+}
+
+/* ── QUEUE ROW ── */
+.queue-row {
+  background: #0a1628;
+  border: 1px solid #0d2847;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.2s;
+}
+.queue-row:hover {
+  background: #0d1e38;
+}
+
+/* ── CALENDAR GRID ── */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+.calendar-day.has-review {
+  background: #00f0ff15;
+  border-color: #00c4cc55;
+  color: #00f0ff;
+  font-weight: 700;
+}
+.calendar-day.today {
+  background: #0d2847;
+  border-color: #00c4cc33;
+}
+.calendar-day.selected {
+  background: #00f0ff33;
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+.calendar-day:hover {
+  background: #0d2847;
+}
+
+/* ── LINKED LIST NODE ── */
+.sll-node {
+  background: #050d1a;
+  border: 1px solid #00c4cc;
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: #00f0ff;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  white-space: nowrap;
+  box-shadow: 0 0 6px #00f0ff22;
+}
+
+/* ── TREE NODE ── */
+.tree-node {
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  white-space: nowrap;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* ── PRIORITY STAT CHIPS ── */
+.stat-chip {
+  background: #0d2847;
+  color: #8899aa;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px #00f0ff33; }
+  50%       { box-shadow: 0 0 20px #00f0ff66; }
+}
+
+.animate-fadeIn  { animation: fadeIn  0.3s ease; }
+.animate-slideUp { animation: slideUp 0.4s ease; }
+
+/* ── UTILITY ── */
+.text-accent  { color: #00f0ff; }
+.text-dim     { color: #8899aa; }
+.text-mono    { font-family: 'Courier New', monospace; }
+.text-bold    { font-weight: 700; }
+.border-glow  { box-shadow: 0 0 14px #00f0ff33; }
+.rounded      { border-radius: 8px; }
+.rounded-lg   { border-radius: 12px; }
+.full-width   { width: 100%; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .tab-btn { padding: 7px 10px; font-size: 10px; }
+}
+
+/* ── README / HOW-TO overlay (not shown in app, just for completeness) ── */
+.info-box {
+  background: #0a1628;
+  border: 1px solid #0d2847;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #8899aa;
+  line-height: 1.8;
+}

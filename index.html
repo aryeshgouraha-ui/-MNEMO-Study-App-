@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNEMO — Neural Study System</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Loading screen while Babel compiles */
+    #loading {
+      position: fixed; inset: 0;
+      background: #030508;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9999; gap: 16px;
+      font-family: 'Courier New', monospace;
+      transition: opacity 0.5s ease;
+    }
+    #loading .logo {
+      font-size: 36px; font-weight: 900; letter-spacing: 6px;
+      background: linear-gradient(135deg, #00f0ff, #6c5ce7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    #loading .msg {
+      color: #8899aa; font-size: 12px; letter-spacing: 2px;
+    }
+    #loading .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #00f0ff; animation: pulse 1.2s infinite;
+      box-shadow: 0 0 10px #00f0ff;
+    }
+    @keyframes pulse {
+      0%,100%{opacity:1;transform:scale(1);}
+      50%{opacity:0.3;transform:scale(0.7);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading overlay (hidden once React mounts) -->
+  <div id="loading">
+    <div class="logo">MNEMO</div>
+    <div class="dot"></div>
+    <div class="msg">INITIALISING NEURAL ENGINE...</div>
+  </div>
+
+  <!-- React mount target -->
+  <div id="root"></div>
+
+  <!-- ════════════════════════════════════════════════════
+       React + Babel CDN  (no npm, no install needed)
+       ════════════════════════════════════════════════════ -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+
+  <!-- ════════════════════════════════════════════════════
+       BACKEND — loaded first so frontend can use them
+       Order matters: DS → ForgettingCurve → TopicManager
+                    → ReviewEngine → StorageService
+       ════════════════════════════════════════════════════ -->
+  <script src="backend/dataStructures.js"></script>
+  <script src="backend/forgettingCurve.js"></script>
+  <script src="backend/topicManager.js"></script>
+  <script src="backend/reviewEngine.js"></script>
+  <script src="backend/storageService.js"></script>
+
+  <!-- ════════════════════════════════════════════════════
+       FRONTEND — loaded last, type="text/babel" so Babel
+       transpiles JSX on the fly in the browser
+       ════════════════════════════════════════════════════ -->
+  <script type="text/babel" src="frontend/app.js"></script>
+
+  <!-- Hide loading screen once React is ready -->
+  <script>
+    // Poll until #root has children (React has rendered)
+    (function hideLoader() {
+      const loader = document.getElementById('loading');
+      const root   = document.getElementById('root');
+      if (root && root.children.length > 0) {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 500);
+      } else {
+        setTimeout(hideLoader, 100);
+      }
+    })();
+  </script>
+
+</body>
+</html>
